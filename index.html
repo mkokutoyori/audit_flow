@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGA-SE - Audit Management System</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">A</span>
+                    <span class="logo-text">SGA-SE</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span data-i18n="nav.dashboard">Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="audits">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                    <span data-i18n="nav.universe">Universe</span>
+                </a>
+                <a href="#" class="nav-item" data-view="findings">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
+                    <span data-i18n="nav.findings">All Findings</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reports">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                    <span data-i18n="nav.reports">Reports</span>
+                </a>
+                <a href="#" class="nav-item" data-view="settings">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span data-i18n="nav.settings">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="backup-warning">
+                    <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                    <span data-i18n="sidebar.backupWarning">Backup before clearing cache</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <section id="view-dashboard" class="view active">
+                <header class="view-header">
+                    <h1 data-i18n="dashboard.title">Dashboard</h1>
+                    <div class="header-actions">
+                        <select id="dashboard-year" class="select-input">
+                            <!-- Populated by JS -->
+                        </select>
+                        <select id="dashboard-quarter" class="select-input">
+                            <option value="all" data-i18n="common.all">All</option>
+                            <option value="Q1">Q1</option>
+                            <option value="Q2">Q2</option>
+                            <option value="Q3">Q3</option>
+                            <option value="Q4">Q4</option>
+                        </select>
+                    </div>
+                </header>
+                <div class="dashboard-content">
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-label" data-i18n="dashboard.plannedAudits">Planned Audits</div>
+                            <div class="kpi-value" id="kpi-planned">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label" data-i18n="dashboard.inProgress">In Progress</div>
+                            <div class="kpi-value" id="kpi-inprogress">0</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label" data-i18n="dashboard.completed">Completed</div>
+                            <div class="kpi-value" id="kpi-completed">0</div>
+                        </div>
+                        <div class="kpi-card kpi-alert">
+                            <div class="kpi-label" data-i18n="dashboard.openExceptions">Open Exceptions</div>
+                            <div class="kpi-value" id="kpi-open-exceptions">0</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3 data-i18n="dashboard.overdueFindings">Overdue Findings</h3>
+                            <div class="card-content" id="overdue-list">
+                                <p class="empty-state" data-i18n="common.noItems">No items</p>
+                            </div>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3 data-i18n="dashboard.upcomingDeadlines">Upcoming Deadlines</h3>
+                            <div class="card-content" id="upcoming-list">
+                                <p class="empty-state" data-i18n="common.noItems">No items</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card full-width">
+                        <h3 data-i18n="dashboard.riskDistribution">Risk Distribution by Department</h3>
+                        <div class="chart-container" id="risk-chart">
+                            <canvas id="risk-chart-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Audits View (Universe) -->
+            <section id="view-audits" class="view">
+                <header class="view-header">
+                    <h1 data-i18n="audits.title">Audit Universe</h1>
+                    <div class="header-actions">
+                        <select id="audits-filter-year" class="select-input">
+                            <!-- Populated by JS -->
+                        </select>
+                        <select id="audits-filter-status" class="select-input">
+                            <option value="all" data-i18n="common.all">All</option>
+                            <option value="planned" data-i18n="status.planned">Planned</option>
+                            <option value="in_progress" data-i18n="status.inProgress">In Progress</option>
+                            <option value="completed" data-i18n="status.completed">Completed</option>
+                        </select>
+                        <button class="btn btn-primary" id="btn-new-audit">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span data-i18n="audits.newAudit">New Audit</span>
+                        </button>
+                    </div>
+                </header>
+                <div class="table-container">
+                    <table class="data-table" id="audits-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="audits.table.title">Title</th>
+                                <th data-i18n="audits.table.type">Type</th>
+                                <th data-i18n="audits.table.quarter">Quarter</th>
+                                <th data-i18n="audits.table.scopePeriod">Scope Period</th>
+                                <th data-i18n="audits.table.status">Status</th>
+                                <th data-i18n="audits.table.rating">Rating</th>
+                                <th data-i18n="audits.table.exceptions">Exceptions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="audits-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                    <p class="empty-state" id="audits-empty" data-i18n="audits.noAudits">No audits found. Create your first audit.</p>
+                </div>
+            </section>
+
+            <!-- Findings View -->
+            <section id="view-findings" class="view">
+                <header class="view-header">
+                    <h1 data-i18n="findings.title">All Findings</h1>
+                    <div class="header-actions">
+                        <select id="findings-filter-status" class="select-input">
+                            <option value="all" data-i18n="common.all">All</option>
+                            <option value="Open" data-i18n="status.open">Open</option>
+                            <option value="Closed" data-i18n="status.closed">Closed</option>
+                        </select>
+                        <select id="findings-filter-rating" class="select-input">
+                            <option value="all" data-i18n="common.all">All Ratings</option>
+                            <option value="Exposure">Exposure</option>
+                            <option value="Concern">Concern</option>
+                            <option value="Housekeeping">Housekeeping</option>
+                            <option value="Observation">Observation</option>
+                        </select>
+                        <button class="btn btn-secondary" id="btn-send-bulk-reminder">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span data-i18n="findings.sendReminders">Send Reminders</span>
+                        </button>
+                    </div>
+                </header>
+                <div class="table-container">
+                    <table class="data-table" id="findings-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-findings"></th>
+                                <th data-i18n="findings.table.id">ID</th>
+                                <th data-i18n="findings.table.title">Title</th>
+                                <th data-i18n="findings.table.audit">Audit</th>
+                                <th data-i18n="findings.table.rating">Rating</th>
+                                <th data-i18n="findings.table.targetDate">Target Date</th>
+                                <th data-i18n="findings.table.responsible">Responsible</th>
+                                <th data-i18n="findings.table.status">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="findings-tbody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                    <p class="empty-state" id="findings-empty" data-i18n="findings.noFindings">No findings found.</p>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="view-reports" class="view">
+                <header class="view-header">
+                    <h1 data-i18n="reports.title">Reports</h1>
+                </header>
+                <div class="reports-content">
+                    <div class="reports-grid">
+                        <div class="report-card" id="report-overdue">
+                            <div class="report-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="reports.overdueList">Overdue List</h3>
+                            <p data-i18n="reports.overdueDesc">Open exceptions past target date</p>
+                        </div>
+                        <div class="report-card" id="report-upcoming">
+                            <div class="report-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="reports.upcomingList">Upcoming Deadlines</h3>
+                            <p data-i18n="reports.upcomingDesc">Exceptions due within alert threshold</p>
+                        </div>
+                        <div class="report-card" id="report-department">
+                            <div class="report-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="reports.departmentView">Department View</h3>
+                            <p data-i18n="reports.departmentDesc">Filtered view by department</p>
+                        </div>
+                        <div class="report-card" id="report-annual">
+                            <div class="report-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="reports.annualSummary">Annual Summary</h3>
+                            <p data-i18n="reports.annualDesc">Yearly audit statistics</p>
+                        </div>
+                    </div>
+                    <div class="report-output" id="report-output" style="display:none;">
+                        <div class="report-header">
+                            <h2 id="report-output-title"></h2>
+                            <button class="btn btn-ghost" id="btn-close-report">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="report-filters" id="report-filters"></div>
+                        <div class="report-content" id="report-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="view-settings" class="view">
+                <header class="view-header">
+                    <h1 data-i18n="settings.title">Settings</h1>
+                </header>
+                <div class="settings-content">
+                    <div class="settings-section">
+                        <h3 data-i18n="settings.general">General</h3>
+                        <div class="setting-row">
+                            <label data-i18n="settings.language">Language</label>
+                            <select id="setting-language" class="select-input">
+                                <option value="en">English</option>
+                                <option value="fr">Francais</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
+                            <label data-i18n="settings.alertDays">Upcoming Alert Threshold (days)</label>
+                            <input type="number" id="setting-alert-days" class="text-input" value="14" min="1" max="90">
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h3 data-i18n="settings.dataManagement">Data Management</h3>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label data-i18n="settings.exportBackup">Export Full Backup</label>
+                                <span class="setting-desc" data-i18n="settings.exportBackupDesc">Download all data as JSON</span>
+                            </div>
+                            <button class="btn btn-secondary" id="btn-export-backup">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span data-i18n="settings.export">Export</span>
+                            </button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label data-i18n="settings.importBackup">Import Backup</label>
+                                <span class="setting-desc" data-i18n="settings.importBackupDesc">Restore data from JSON file</span>
+                            </div>
+                            <button class="btn btn-secondary" id="btn-import-backup">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span data-i18n="settings.import">Import</span>
+                            </button>
+                            <input type="file" id="import-backup-input" accept=".json" style="display:none;">
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label data-i18n="settings.exportAudit">Export Single Audit</label>
+                                <span class="setting-desc" data-i18n="settings.exportAuditDesc">Export specific audit with exceptions</span>
+                            </div>
+                            <select id="export-audit-select" class="select-input">
+                                <!-- Populated by JS -->
+                            </select>
+                            <button class="btn btn-secondary" id="btn-export-audit">
+                                <span data-i18n="settings.export">Export</span>
+                            </button>
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label data-i18n="settings.importAudit">Import Audit</label>
+                                <span class="setting-desc" data-i18n="settings.importAuditDesc">Import audit from JSON (updates if exists)</span>
+                            </div>
+                            <button class="btn btn-secondary" id="btn-import-audit">
+                                <span data-i18n="settings.import">Import</span>
+                            </button>
+                            <input type="file" id="import-audit-input" accept=".json" style="display:none;">
+                        </div>
+                    </div>
+                    <div class="settings-section danger-zone">
+                        <h3 data-i18n="settings.dangerZone">Danger Zone</h3>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label data-i18n="settings.clearData">Clear All Data</label>
+                                <span class="setting-desc" data-i18n="settings.clearDataDesc">Permanently delete all audits and exceptions</span>
+                            </div>
+                            <button class="btn btn-danger" id="btn-clear-data">
+                                <span data-i18n="settings.clear">Clear All</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Drawer Panel for Audit Details -->
+        <aside class="drawer" id="audit-drawer">
+            <div class="drawer-header">
+                <h2 id="audit-drawer-title" data-i18n="drawer.newAudit">New Audit</h2>
+                <button class="btn btn-ghost btn-close-drawer" id="close-audit-drawer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="drawer-content">
+                <form id="audit-form">
+                    <input type="hidden" id="audit-id">
+
+                    <div class="form-group">
+                        <label for="audit-title" data-i18n="audit.title">Audit Title</label>
+                        <input type="text" id="audit-title" class="text-input" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="audit-type" data-i18n="audit.type">Type</label>
+                            <select id="audit-type" class="select-input" required>
+                                <option value="Department">Department Audit</option>
+                                <option value="Activity">Activity Audit</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="audit-department" data-i18n="audit.department">Department/Activity</label>
+                            <select id="audit-department" class="select-input" required>
+                                <optgroup label="Departments" id="dept-options">
+                                    <option value="HR">HR</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="IT">IT</option>
+                                    <option value="Sales">Sales</option>
+                                    <option value="Treasury">Treasury</option>
+                                    <option value="Operations">Operations</option>
+                                    <option value="Legal">Legal</option>
+                                    <option value="Compliance">Compliance</option>
+                                </optgroup>
+                                <optgroup label="Activities" id="activity-options">
+                                    <option value="BCP">BCP</option>
+                                    <option value="AML/CFT">AML/CFT</option>
+                                    <option value="Regulatory Reporting">Regulatory Reporting</option>
+                                    <option value="Credit Admin">Credit Admin</option>
+                                    <option value="Risk Management">Risk Management</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="audit-cycle-year" data-i18n="audit.cycleYear">Fiscal Year</label>
+                            <select id="audit-cycle-year" class="select-input" required>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="audit-planned-quarter" data-i18n="audit.plannedQuarter">Planned Quarter</label>
+                            <select id="audit-planned-quarter" class="select-input" required>
+                                <option value="Q1">Q1</option>
+                                <option value="Q2">Q2</option>
+                                <option value="Q3">Q3</option>
+                                <option value="Q4">Q4</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="audit.scopePeriod">Audit Scope Period</label>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="audit-scope-start" data-i18n="common.from">From</label>
+                                <input type="date" id="audit-scope-start" class="text-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="audit-scope-end" data-i18n="common.to">To</label>
+                                <input type="date" id="audit-scope-end" class="text-input" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="audit-focal-points" data-i18n="audit.focalPoints">Focal Points (comma separated)</label>
+                        <input type="text" id="audit-focal-points" class="text-input" placeholder="e.g., John Doe, Jane Smith">
+                    </div>
+
+                    <!-- Fields shown when audit is in progress or completed -->
+                    <div class="form-section" id="audit-progress-section" style="display:none;">
+                        <h4 data-i18n="audit.progressSection">Execution Details</h4>
+                        <div class="form-group">
+                            <label for="audit-team" data-i18n="audit.team">Auditor Team (comma separated)</label>
+                            <input type="text" id="audit-team" class="text-input">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="audit-work-start" data-i18n="audit.workStart">Fieldwork Start Date</label>
+                                <input type="date" id="audit-work-start" class="text-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="audit-work-end" data-i18n="audit.workEnd">Fieldwork End Date</label>
+                                <input type="date" id="audit-work-end" class="text-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fields shown when completing audit -->
+                    <div class="form-section" id="audit-completion-section" style="display:none;">
+                        <h4 data-i18n="audit.completionSection">Completion</h4>
+                        <div class="form-group">
+                            <label for="audit-rating" data-i18n="audit.rating">Final Rating</label>
+                            <select id="audit-rating" class="select-input">
+                                <option value="">-- Select Rating --</option>
+                                <option value="Satisfactory">Satisfactory</option>
+                                <option value="Acceptable">Acceptable</option>
+                                <option value="Needs Improvement">Needs Improvement</option>
+                                <option value="Unsatisfactory">Unsatisfactory</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="audit.status">Status</label>
+                        <div class="status-display">
+                            <span class="pill" id="audit-status-pill">Planned</span>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Exceptions section for existing audits -->
+                <div class="drawer-section" id="audit-exceptions-section" style="display:none;">
+                    <div class="section-header">
+                        <h4 data-i18n="audit.exceptions">Exceptions</h4>
+                        <button class="btn btn-sm btn-primary" id="btn-add-exception">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            <span data-i18n="audit.addException">Add</span>
+                        </button>
+                    </div>
+                    <div class="exceptions-list" id="audit-exceptions-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <div class="drawer-actions" id="audit-planned-actions">
+                    <button type="button" class="btn btn-ghost" id="btn-delete-audit" style="display:none;">
+                        <span data-i18n="common.delete">Delete</span>
+                    </button>
+                    <button type="submit" form="audit-form" class="btn btn-primary" id="btn-save-audit">
+                        <span data-i18n="common.save">Save</span>
+                    </button>
+                    <button type="button" class="btn btn-success" id="btn-start-audit" style="display:none;">
+                        <span data-i18n="audit.startAudit">Start Audit</span>
+                    </button>
+                </div>
+                <div class="drawer-actions" id="audit-progress-actions" style="display:none;">
+                    <button type="button" class="btn btn-ghost" id="btn-delete-audit-progress">
+                        <span data-i18n="common.delete">Delete</span>
+                    </button>
+                    <button type="submit" form="audit-form" class="btn btn-primary" id="btn-save-audit-progress">
+                        <span data-i18n="common.save">Save</span>
+                    </button>
+                    <button type="button" class="btn btn-success" id="btn-complete-audit">
+                        <span data-i18n="audit.completeAudit">Complete Audit</span>
+                    </button>
+                </div>
+                <div class="drawer-actions" id="audit-completed-actions" style="display:none;">
+                    <button type="submit" form="audit-form" class="btn btn-primary" id="btn-save-audit-completed">
+                        <span data-i18n="common.save">Save</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Drawer Panel for Exception Details -->
+        <aside class="drawer" id="exception-drawer">
+            <div class="drawer-header">
+                <h2 id="exception-drawer-title" data-i18n="drawer.newException">New Exception</h2>
+                <button class="btn btn-ghost btn-close-drawer" id="close-exception-drawer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="drawer-content">
+                <form id="exception-form">
+                    <input type="hidden" id="exception-id">
+                    <input type="hidden" id="exception-audit-id">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exception-ref-id" data-i18n="exception.refId">Reference ID</label>
+                            <input type="text" id="exception-ref-id" class="text-input" placeholder="e.g., AUD-24-01">
+                        </div>
+                        <div class="form-group">
+                            <label for="exception-risk-rating" data-i18n="exception.riskRating">Risk Rating</label>
+                            <select id="exception-risk-rating" class="select-input" required>
+                                <option value="Observation">Observation</option>
+                                <option value="Housekeeping">Housekeeping</option>
+                                <option value="Concern">Concern</option>
+                                <option value="Exposure">Exposure</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exception-title" data-i18n="exception.title">Title</label>
+                        <input type="text" id="exception-title" class="text-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exception-description" data-i18n="exception.description">Description</label>
+                        <textarea id="exception-description" class="text-input textarea" rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exception-implication" data-i18n="exception.implication">Implication</label>
+                        <textarea id="exception-implication" class="text-input textarea" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exception-recommendation" data-i18n="exception.recommendation">Recommendation</label>
+                        <textarea id="exception-recommendation" class="text-input textarea" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exception-mgmt-response" data-i18n="exception.mgmtResponse">Management Response</label>
+                        <textarea id="exception-mgmt-response" class="text-input textarea" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exception-root-cause" data-i18n="exception.rootCause">Root Cause</label>
+                        <textarea id="exception-root-cause" class="text-input textarea" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exception-action-plan" data-i18n="exception.actionPlan">Action Plan</label>
+                        <textarea id="exception-action-plan" class="text-input textarea" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="exception-target-date" data-i18n="exception.targetDate">Target Date</label>
+                            <input type="date" id="exception-target-date" class="text-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="exception-responsible" data-i18n="exception.responsible">Responsible</label>
+                            <input type="text" id="exception-responsible" class="text-input" placeholder="Name or email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label data-i18n="exception.status">Status</label>
+                        <div class="status-display">
+                            <span class="pill pill-open" id="exception-status-pill">Open</span>
+                        </div>
+                    </div>
+
+                    <!-- Closure section (shown for closed exceptions) -->
+                    <div class="form-section" id="exception-closure-section" style="display:none;">
+                        <h4 data-i18n="exception.closureSection">Closure Details</h4>
+                        <div class="form-group">
+                            <label for="exception-closure-evidence" data-i18n="exception.closureEvidence">Evidence of Closure</label>
+                            <textarea id="exception-closure-evidence" class="text-input textarea" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="exception.closureDate">Closure Date</label>
+                            <span id="exception-closure-date" class="text-display">-</span>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Comments section -->
+                <div class="drawer-section" id="exception-comments-section">
+                    <div class="section-header">
+                        <h4 data-i18n="exception.comments">Comments</h4>
+                    </div>
+                    <div class="comments-list" id="exception-comments-list">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="add-comment">
+                        <textarea id="new-comment" class="text-input textarea" rows="2" placeholder="Add a comment..."></textarea>
+                        <button class="btn btn-sm btn-secondary" id="btn-add-comment">
+                            <span data-i18n="exception.addComment">Add Comment</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="drawer-footer">
+                <div class="drawer-actions" id="exception-open-actions">
+                    <button type="button" class="btn btn-ghost" id="btn-delete-exception">
+                        <span data-i18n="common.delete">Delete</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-send-reminder">
+                        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span data-i18n="exception.sendReminder">Send Reminder</span>
+                    </button>
+                    <button type="submit" form="exception-form" class="btn btn-primary" id="btn-save-exception">
+                        <span data-i18n="common.save">Save</span>
+                    </button>
+                    <button type="button" class="btn btn-success" id="btn-close-exception">
+                        <span data-i18n="exception.closeException">Close Exception</span>
+                    </button>
+                </div>
+                <div class="drawer-actions" id="exception-closed-actions" style="display:none;">
+                    <button type="submit" form="exception-form" class="btn btn-primary" id="btn-save-exception-closed">
+                        <span data-i18n="common.save">Save</span>
+                    </button>
+                    <button type="button" class="btn btn-warning" id="btn-reopen-exception">
+                        <span data-i18n="exception.reopenException">Reopen</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Modal for closing exception -->
+        <div class="modal-overlay" id="close-exception-modal" style="display:none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 data-i18n="modal.closeException">Close Exception</h3>
+                    <button class="btn btn-ghost btn-close-modal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <div class="form-group">
+                        <label for="closure-evidence-input" data-i18n="modal.closureEvidenceRequired">Evidence of Closure (Required)</label>
+                        <textarea id="closure-evidence-input" class="text-input textarea" rows="4" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost btn-cancel-modal" data-i18n="common.cancel">Cancel</button>
+                    <button class="btn btn-success" id="btn-confirm-close-exception" data-i18n="exception.closeException">Close Exception</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for confirmation dialogs -->
+        <div class="modal-overlay" id="confirm-modal" style="display:none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="confirm-modal-title">Confirm</h3>
+                    <button class="btn btn-ghost btn-close-modal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <p id="confirm-modal-message"></p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost btn-cancel-modal" data-i18n="common.cancel">Cancel</button>
+                    <button class="btn btn-danger" id="btn-confirm-action" data-i18n="common.confirm">Confirm</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast notifications -->
+        <div class="toast-container" id="toast-container"></div>
+
+        <!-- Drawer overlay for mobile -->
+        <div class="drawer-overlay" id="drawer-overlay"></div>
+    </div>
+
+    <script src="js/db.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
