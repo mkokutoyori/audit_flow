@@ -31,6 +31,12 @@ class AuditApp {
             this.initNavigation();
             this.initYearSelectors();
             this.initEventListeners();
+            this.initThemeToggle();
+            this.initGlobalSearch();
+            this.initSidebarToggle();
+
+            // Populate dynamic dropdowns
+            await this.populateAllDropdowns();
 
             // Load initial view
             this.loadView('dashboard');
@@ -83,6 +89,9 @@ class AuditApp {
                 break;
             case 'reports':
                 this.loadReports();
+                break;
+            case 'admin':
+                this.loadAdmin();
                 break;
             case 'settings':
                 this.loadSettings();
@@ -307,7 +316,9 @@ class AuditApp {
 
     async loadRiskChart(year, quarter) {
         const container = document.getElementById('risk-chart');
-        const distribution = await db.getRiskDistribution(year, quarter);
+        const result = await db.getRiskDistribution(year, quarter);
+        const distribution = result.distribution;
+        const riskRatings = result.riskRatings || [];
         const departments = Object.keys(distribution);
 
         if (departments.length === 0) {
@@ -327,14 +338,14 @@ class AuditApp {
             <div class="bar-chart">
                 ${departments.map(dept => {
                     const data = distribution[dept];
-                    const total = Object.values(data).reduce((a, b) => a + b, 0);
                     return `
                         <div class="bar-group">
                             <div class="bar-stack">
-                                <div class="bar-segment observation" style="height: ${(data.Observation / maxTotal) * 200}px" title="Observation: ${data.Observation}"></div>
-                                <div class="bar-segment housekeeping" style="height: ${(data.Housekeeping / maxTotal) * 200}px" title="Housekeeping: ${data.Housekeeping}"></div>
-                                <div class="bar-segment concern" style="height: ${(data.Concern / maxTotal) * 200}px" title="Concern: ${data.Concern}"></div>
-                                <div class="bar-segment exposure" style="height: ${(data.Exposure / maxTotal) * 200}px" title="Exposure: ${data.Exposure}"></div>
+                                ${riskRatings.slice().reverse().map(rating => `
+                                    <div class="bar-segment ${rating.name.toLowerCase()}"
+                                         style="height: ${((data[rating.name] || 0) / maxTotal) * 200}px; background-color: ${rating.color}"
+                                         title="${rating.name}: ${data[rating.name] || 0}"></div>
+                                `).join('')}
                             </div>
                             <span class="bar-label">${dept}</span>
                         </div>
@@ -342,10 +353,11 @@ class AuditApp {
                 }).join('')}
             </div>
             <div class="chart-legend">
-                <div class="legend-item"><span class="legend-color observation"></span>Observation</div>
-                <div class="legend-item"><span class="legend-color housekeeping"></span>Housekeeping</div>
-                <div class="legend-item"><span class="legend-color concern"></span>Concern</div>
-                <div class="legend-item"><span class="legend-color exposure"></span>Exposure</div>
+                ${riskRatings.map(rating => `
+                    <div class="legend-item">
+                        <span class="legend-color" style="background-color: ${rating.color}"></span>${rating.name}
+                    </div>
+                `).join('')}
             </div>
         `;
 
@@ -1551,6 +1563,393 @@ class AuditApp {
             toast.style.opacity = '0';
             setTimeout(() => toast.remove(), 300);
         }, 3000);
+    }
+
+    // ==========================================
+    // Administration
+    // ==========================================
+
+    async loadAdmin() {
+        // Initialize admin tabs
+        this.initAdminTabs();
+
+        // Load all entity tables
+        await this.loadDepartmentsTable();
+        await this.loadActivitiesTable();
+        await this.loadRiskRatingsTable();
+        await this.loadAuditRatingsTable();
+    }
+
+    initAdminTabs() {
+        const tabs = document.querySelectorAll('.admin-tab');
+        const contents = document.querySelectorAll('.admin-tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(`admin-${target}`)?.classList.add('active');
+            });
+        });
+    }
+
+    async loadDepartmentsTable() {
+        const tbody = document.getElementById('departments-tbody');
+        if (!tbody) return;
+
+        const departments = await db.getAllDepartments();
+
+        tbody.innerHTML = departments.map(dept => `
+            <tr data-id="${dept.id}">
+                <td>${dept.name}</td>
+                <td>${dept.code}</td>
+                <td>${dept.order}</td>
+                <td><span class="pill ${dept.active ? 'pill-completed' : 'pill-closed'}">${dept.active ? 'Active' : 'Inactive'}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-ghost btn-edit-dept" data-id="${dept.id}">Edit</button>
+                    <button class="btn btn-sm btn-ghost text-danger btn-delete-dept" data-id="${dept.id}">Delete</button>
+                </td>
+            </tr>
+        `).join('');
+
+        // Add event listeners
+        tbody.querySelectorAll('.btn-edit-dept').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.editDepartment(btn.dataset.id);
+            });
+        });
+
+        tbody.querySelectorAll('.btn-delete-dept').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.deleteDepartment(btn.dataset.id);
+            });
+        });
+    }
+
+    async loadActivitiesTable() {
+        const tbody = document.getElementById('activities-tbody');
+        if (!tbody) return;
+
+        const activities = await db.getAllActivities();
+
+        tbody.innerHTML = activities.map(act => `
+            <tr data-id="${act.id}">
+                <td>${act.name}</td>
+                <td>${act.code}</td>
+                <td>${act.order}</td>
+                <td><span class="pill ${act.active ? 'pill-completed' : 'pill-closed'}">${act.active ? 'Active' : 'Inactive'}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-ghost btn-edit-act" data-id="${act.id}">Edit</button>
+                    <button class="btn btn-sm btn-ghost text-danger btn-delete-act" data-id="${act.id}">Delete</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async loadRiskRatingsTable() {
+        const tbody = document.getElementById('risk-ratings-tbody');
+        if (!tbody) return;
+
+        const ratings = await db.getAllRiskRatings();
+
+        tbody.innerHTML = ratings.map(r => `
+            <tr data-id="${r.id}">
+                <td>${r.name}</td>
+                <td>${r.code}</td>
+                <td>${r.level}</td>
+                <td><span style="display:inline-block;width:20px;height:20px;border-radius:4px;background:${r.color}"></span></td>
+                <td><span class="pill ${r.active ? 'pill-completed' : 'pill-closed'}">${r.active ? 'Active' : 'Inactive'}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-ghost btn-edit-risk" data-id="${r.id}">Edit</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async loadAuditRatingsTable() {
+        const tbody = document.getElementById('audit-ratings-tbody');
+        if (!tbody) return;
+
+        const ratings = await db.getAllAuditRatings();
+
+        tbody.innerHTML = ratings.map(r => `
+            <tr data-id="${r.id}">
+                <td>${r.name}</td>
+                <td>${r.code}</td>
+                <td>${r.level}</td>
+                <td><span style="display:inline-block;width:20px;height:20px;border-radius:4px;background:${r.color}"></span></td>
+                <td><span class="pill ${r.active ? 'pill-completed' : 'pill-closed'}">${r.active ? 'Active' : 'Inactive'}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-ghost btn-edit-audit-rating" data-id="${r.id}">Edit</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    async editDepartment(id) {
+        // Placeholder for edit functionality
+        this.showToast('Edit department: ' + id, 'info');
+    }
+
+    async deleteDepartment(id) {
+        this.showConfirmModal(
+            'Delete Department',
+            'Are you sure you want to delete this department?',
+            async () => {
+                await db.deleteDepartment(id);
+                this.showToast('Department deleted', 'success');
+                this.loadDepartmentsTable();
+            }
+        );
+    }
+
+    // ==========================================
+    // Dynamic Dropdown Population
+    // ==========================================
+
+    async populateDepartmentDropdowns() {
+        const departments = await db.getAllDepartments(true);
+        const selects = document.querySelectorAll('select[data-populate="departments"]');
+
+        selects.forEach(select => {
+            const currentValue = select.value;
+            const placeholder = select.dataset.placeholder || 'Select Department';
+
+            select.innerHTML = `<option value="">${placeholder}</option>`;
+            departments.forEach(dept => {
+                const option = document.createElement('option');
+                option.value = dept.name;
+                option.textContent = dept.name;
+                select.appendChild(option);
+            });
+
+            if (currentValue) select.value = currentValue;
+        });
+    }
+
+    async populateRiskRatingDropdowns() {
+        const ratings = await db.getAllRiskRatings(true);
+        const selects = document.querySelectorAll('select[data-populate="risk-ratings"]');
+
+        selects.forEach(select => {
+            const currentValue = select.value;
+            const placeholder = select.dataset.placeholder || 'Select Rating';
+
+            select.innerHTML = `<option value="">${placeholder}</option>`;
+            ratings.forEach(rating => {
+                const option = document.createElement('option');
+                option.value = rating.name;
+                option.textContent = rating.name;
+                select.appendChild(option);
+            });
+
+            if (currentValue) select.value = currentValue;
+        });
+    }
+
+    async populateAuditRatingDropdowns() {
+        const ratings = await db.getAllAuditRatings(true);
+        const selects = document.querySelectorAll('select[data-populate="audit-ratings"]');
+
+        selects.forEach(select => {
+            const currentValue = select.value;
+            const placeholder = select.dataset.placeholder || 'Select Rating';
+
+            select.innerHTML = `<option value="">${placeholder}</option>`;
+            ratings.forEach(rating => {
+                const option = document.createElement('option');
+                option.value = rating.name;
+                option.textContent = rating.name;
+                select.appendChild(option);
+            });
+
+            if (currentValue) select.value = currentValue;
+        });
+    }
+
+    async populateAllDropdowns() {
+        await this.populateDepartmentDropdowns();
+        await this.populateRiskRatingDropdowns();
+        await this.populateAuditRatingDropdowns();
+    }
+
+    // ==========================================
+    // Theme Toggle
+    // ==========================================
+
+    initThemeToggle() {
+        const toggle = document.getElementById('btn-toggle-theme');
+        if (!toggle) return;
+
+        // Load saved theme
+        const savedTheme = this.settings?.theme || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+
+        toggle.addEventListener('click', async () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+            document.documentElement.setAttribute('data-theme', newTheme);
+
+            // Save preference
+            this.settings.theme = newTheme;
+            await db.saveSettings(this.settings);
+        });
+    }
+
+    // ==========================================
+    // Sidebar Toggle
+    // ==========================================
+
+    initSidebarToggle() {
+        const toggle = document.getElementById('btn-toggle-sidebar');
+        const sidebar = document.querySelector('.sidebar');
+        if (!toggle || !sidebar) return;
+
+        toggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+        });
+    }
+
+    // ==========================================
+    // Global Search
+    // ==========================================
+
+    initGlobalSearch() {
+        const modal = document.getElementById('search-modal');
+        const input = document.getElementById('global-search-input');
+        const results = document.getElementById('search-results');
+        const trigger = document.querySelector('.search-trigger');
+
+        if (!modal || !input) return;
+
+        // Open with Ctrl+K
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                this.openGlobalSearch();
+            }
+            if (e.key === 'Escape' && modal.style.display !== 'none') {
+                this.closeGlobalSearch();
+            }
+        });
+
+        // Open with trigger button
+        trigger?.addEventListener('click', () => this.openGlobalSearch());
+
+        // Close on overlay click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                this.closeGlobalSearch();
+            }
+        });
+
+        // Search on input
+        let searchTimeout;
+        input.addEventListener('input', () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(() => this.performGlobalSearch(input.value), 300);
+        });
+    }
+
+    openGlobalSearch() {
+        const modal = document.getElementById('search-modal');
+        const input = document.getElementById('global-search-input');
+        const results = document.getElementById('search-results');
+
+        modal.style.display = 'flex';
+        input.value = '';
+        input.focus();
+        results.innerHTML = '<p class="search-hint">Type to search audits and exceptions...</p>';
+    }
+
+    closeGlobalSearch() {
+        document.getElementById('search-modal').style.display = 'none';
+    }
+
+    async performGlobalSearch(query) {
+        const results = document.getElementById('search-results');
+
+        if (!query || query.length < 2) {
+            results.innerHTML = '<p class="search-hint">Type to search audits and exceptions...</p>';
+            return;
+        }
+
+        const searchResults = await db.globalSearch(query);
+
+        if (searchResults.audits.length === 0 && searchResults.exceptions.length === 0) {
+            results.innerHTML = '<p class="search-hint">No results found</p>';
+            return;
+        }
+
+        let html = '';
+
+        if (searchResults.audits.length > 0) {
+            html += '<div class="search-section"><h4 class="text-muted mb-2">Audits</h4>';
+            html += searchResults.audits.slice(0, 5).map(audit => `
+                <div class="search-result-item" data-type="audit" data-id="${audit.id}">
+                    <div class="result-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                        </svg>
+                    </div>
+                    <div class="result-info">
+                        <div class="result-title">${audit.title}</div>
+                        <div class="result-meta">${audit.department || ''} • ${audit.cycle_year} ${audit.planned_quarter}</div>
+                    </div>
+                    <span class="pill pill-${audit.status}">${audit.status}</span>
+                </div>
+            `).join('');
+            html += '</div>';
+        }
+
+        if (searchResults.exceptions.length > 0) {
+            html += '<div class="search-section mt-4"><h4 class="text-muted mb-2">Findings</h4>';
+            html += searchResults.exceptions.slice(0, 5).map(exc => `
+                <div class="search-result-item" data-type="exception" data-id="${exc.id}">
+                    <div class="result-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="result-info">
+                        <div class="result-title">${exc.title}</div>
+                        <div class="result-meta">${exc.ref_id || ''} • ${exc.audit_title}</div>
+                    </div>
+                    <span class="pill pill-${exc.risk_rating?.toLowerCase()}">${exc.risk_rating}</span>
+                </div>
+            `).join('');
+            html += '</div>';
+        }
+
+        results.innerHTML = html;
+
+        // Add click handlers
+        results.querySelectorAll('.search-result-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const type = item.dataset.type;
+                const id = item.dataset.id;
+
+                this.closeGlobalSearch();
+
+                if (type === 'audit') {
+                    this.loadView('audits');
+                    setTimeout(() => this.openAuditDrawer(id), 100);
+                } else if (type === 'exception') {
+                    this.loadView('findings');
+                    setTimeout(() => this.openExceptionDrawerById(id), 100);
+                }
+            });
+        });
     }
 }
 
