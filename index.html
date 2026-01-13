@@ -4,18 +4,59 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SGA-SE - Audit Management System</title>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
     <div class="app-container">
+        <!-- Global Search Modal -->
+        <div class="search-modal" id="search-modal" style="display:none;">
+            <div class="search-modal-content">
+                <div class="search-input-wrapper">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" id="global-search-input" class="search-input" placeholder="Search audits, exceptions, departments..." autofocus>
+                    <kbd class="search-shortcut">ESC</kbd>
+                </div>
+                <div class="search-results" id="search-results">
+                    <p class="search-hint">Type to search across all audits and exceptions</p>
+                </div>
+            </div>
+        </div>
+
         <!-- Sidebar Navigation -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo">
                     <span class="logo-icon">A</span>
                     <span class="logo-text">SGA-SE</span>
                 </div>
+                <button class="btn btn-ghost btn-sm" id="btn-toggle-sidebar" title="Toggle Sidebar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
             </div>
+
+            <!-- Global Search Trigger -->
+            <div class="sidebar-search">
+                <button class="search-trigger" id="btn-global-search">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    <span data-i18n="common.search">Search</span>
+                    <kbd>Ctrl+K</kbd>
+                </button>
+            </div>
+
             <nav class="sidebar-nav">
                 <a href="#" class="nav-item active" data-view="dashboard">
                     <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -52,6 +93,14 @@
                     </svg>
                     <span data-i18n="nav.reports">Reports</span>
                 </a>
+                <a href="#" class="nav-item" data-view="admin">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                    </svg>
+                    <span data-i18n="nav.admin">Administration</span>
+                </a>
                 <a href="#" class="nav-item" data-view="settings">
                     <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"></circle>
@@ -61,6 +110,22 @@
                 </a>
             </nav>
             <div class="sidebar-footer">
+                <button class="theme-toggle" id="btn-toggle-theme" title="Toggle Dark Mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
                 <div class="backup-warning">
                     <svg class="warning-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
@@ -79,9 +144,7 @@
                 <header class="view-header">
                     <h1 data-i18n="dashboard.title">Dashboard</h1>
                     <div class="header-actions">
-                        <select id="dashboard-year" class="select-input">
-                            <!-- Populated by JS -->
-                        </select>
+                        <select id="dashboard-year" class="select-input"></select>
                         <select id="dashboard-quarter" class="select-input">
                             <option value="all" data-i18n="common.all">All</option>
                             <option value="Q1">Q1</option>
@@ -109,6 +172,10 @@
                             <div class="kpi-label" data-i18n="dashboard.openExceptions">Open Exceptions</div>
                             <div class="kpi-value" id="kpi-open-exceptions">0</div>
                         </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label" data-i18n="dashboard.avgResolution">Avg Resolution (days)</div>
+                            <div class="kpi-value" id="kpi-avg-resolution">0</div>
+                        </div>
                     </div>
                     <div class="dashboard-grid">
                         <div class="dashboard-card">
@@ -126,9 +193,11 @@
                     </div>
                     <div class="dashboard-card full-width">
                         <h3 data-i18n="dashboard.riskDistribution">Risk Distribution by Department</h3>
-                        <div class="chart-container" id="risk-chart">
-                            <canvas id="risk-chart-canvas"></canvas>
-                        </div>
+                        <div class="chart-container" id="risk-chart"></div>
+                    </div>
+                    <div class="dashboard-card full-width">
+                        <h3 data-i18n="dashboard.historicalTrends">Historical Trends (3 Years)</h3>
+                        <div class="chart-container" id="trends-chart"></div>
                     </div>
                 </div>
             </section>
@@ -138,8 +207,10 @@
                 <header class="view-header">
                     <h1 data-i18n="audits.title">Audit Universe</h1>
                     <div class="header-actions">
-                        <select id="audits-filter-year" class="select-input">
-                            <!-- Populated by JS -->
+                        <input type="text" id="audits-search" class="text-input search-field" placeholder="Search audits...">
+                        <select id="audits-filter-year" class="select-input"></select>
+                        <select id="audits-filter-department" class="select-input">
+                            <option value="all" data-i18n="common.allDepartments">All Departments</option>
                         </select>
                         <select id="audits-filter-status" class="select-input">
                             <option value="all" data-i18n="common.all">All</option>
@@ -157,23 +228,23 @@
                     </div>
                 </header>
                 <div class="table-container">
-                    <table class="data-table" id="audits-table">
+                    <table class="data-table sortable" id="audits-table">
                         <thead>
                             <tr>
-                                <th data-i18n="audits.table.title">Title</th>
-                                <th data-i18n="audits.table.type">Type</th>
-                                <th data-i18n="audits.table.quarter">Quarter</th>
-                                <th data-i18n="audits.table.scopePeriod">Scope Period</th>
-                                <th data-i18n="audits.table.status">Status</th>
-                                <th data-i18n="audits.table.rating">Rating</th>
+                                <th data-sort="title" data-i18n="audits.table.title">Title</th>
+                                <th data-sort="type" data-i18n="audits.table.type">Type</th>
+                                <th data-sort="department" data-i18n="audits.table.department">Department</th>
+                                <th data-sort="planned_quarter" data-i18n="audits.table.quarter">Quarter</th>
+                                <th data-sort="scope_start" data-i18n="audits.table.scopePeriod">Scope Period</th>
+                                <th data-sort="status" data-i18n="audits.table.status">Status</th>
+                                <th data-sort="rating" data-i18n="audits.table.rating">Rating</th>
                                 <th data-i18n="audits.table.exceptions">Exceptions</th>
                             </tr>
                         </thead>
-                        <tbody id="audits-tbody">
-                            <!-- Populated by JS -->
-                        </tbody>
+                        <tbody id="audits-tbody"></tbody>
                     </table>
                     <p class="empty-state" id="audits-empty" data-i18n="audits.noAudits">No audits found. Create your first audit.</p>
+                    <div class="pagination" id="audits-pagination"></div>
                 </div>
             </section>
 
@@ -182,17 +253,14 @@
                 <header class="view-header">
                     <h1 data-i18n="findings.title">All Findings</h1>
                     <div class="header-actions">
+                        <input type="text" id="findings-search" class="text-input search-field" placeholder="Search findings...">
                         <select id="findings-filter-status" class="select-input">
                             <option value="all" data-i18n="common.all">All</option>
                             <option value="Open" data-i18n="status.open">Open</option>
                             <option value="Closed" data-i18n="status.closed">Closed</option>
                         </select>
                         <select id="findings-filter-rating" class="select-input">
-                            <option value="all" data-i18n="common.all">All Ratings</option>
-                            <option value="Exposure">Exposure</option>
-                            <option value="Concern">Concern</option>
-                            <option value="Housekeeping">Housekeeping</option>
-                            <option value="Observation">Observation</option>
+                            <option value="all" data-i18n="common.allRatings">All Ratings</option>
                         </select>
                         <button class="btn btn-secondary" id="btn-send-bulk-reminder">
                             <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -204,24 +272,23 @@
                     </div>
                 </header>
                 <div class="table-container">
-                    <table class="data-table" id="findings-table">
+                    <table class="data-table sortable" id="findings-table">
                         <thead>
                             <tr>
                                 <th><input type="checkbox" id="select-all-findings"></th>
-                                <th data-i18n="findings.table.id">ID</th>
-                                <th data-i18n="findings.table.title">Title</th>
-                                <th data-i18n="findings.table.audit">Audit</th>
-                                <th data-i18n="findings.table.rating">Rating</th>
-                                <th data-i18n="findings.table.targetDate">Target Date</th>
-                                <th data-i18n="findings.table.responsible">Responsible</th>
-                                <th data-i18n="findings.table.status">Status</th>
+                                <th data-sort="ref_id" data-i18n="findings.table.id">ID</th>
+                                <th data-sort="title" data-i18n="findings.table.title">Title</th>
+                                <th data-sort="audit_title" data-i18n="findings.table.audit">Audit</th>
+                                <th data-sort="risk_rating" data-i18n="findings.table.rating">Rating</th>
+                                <th data-sort="target_date" data-i18n="findings.table.targetDate">Target Date</th>
+                                <th data-sort="responsible" data-i18n="findings.table.responsible">Responsible</th>
+                                <th data-sort="status" data-i18n="findings.table.status">Status</th>
                             </tr>
                         </thead>
-                        <tbody id="findings-tbody">
-                            <!-- Populated by JS -->
-                        </tbody>
+                        <tbody id="findings-tbody"></tbody>
                     </table>
                     <p class="empty-state" id="findings-empty" data-i18n="findings.noFindings">No findings found.</p>
+                    <div class="pagination" id="findings-pagination"></div>
                 </div>
             </section>
 
@@ -277,6 +344,28 @@
                             <h3 data-i18n="reports.annualSummary">Annual Summary</h3>
                             <p data-i18n="reports.annualDesc">Yearly audit statistics</p>
                         </div>
+                        <div class="report-card" id="report-audit-trail">
+                            <div class="report-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="reports.auditTrail">Audit Trail</h3>
+                            <p data-i18n="reports.auditTrailDesc">View all system changes</p>
+                        </div>
+                        <div class="report-card" id="report-action-plan">
+                            <div class="report-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="9 11 12 14 22 4"></polyline>
+                                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="reports.actionPlanTracking">Action Plan Tracking</h3>
+                            <p data-i18n="reports.actionPlanDesc">Track action plans status</p>
+                        </div>
                     </div>
                     <div class="report-output" id="report-output" style="display:none;">
                         <div class="report-header">
@@ -290,6 +379,129 @@
                         </div>
                         <div class="report-filters" id="report-filters"></div>
                         <div class="report-content" id="report-content"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Administration View -->
+            <section id="view-admin" class="view">
+                <header class="view-header">
+                    <h1 data-i18n="admin.title">Administration</h1>
+                </header>
+                <div class="admin-content">
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" data-tab="departments" data-i18n="admin.departments">Departments</button>
+                        <button class="admin-tab" data-tab="activities" data-i18n="admin.activities">Activities</button>
+                        <button class="admin-tab" data-tab="risk-ratings" data-i18n="admin.riskRatings">Risk Ratings</button>
+                        <button class="admin-tab" data-tab="audit-ratings" data-i18n="admin.auditRatings">Audit Ratings</button>
+                    </div>
+
+                    <!-- Departments Tab -->
+                    <div class="admin-tab-content active" id="tab-departments">
+                        <div class="admin-section-header">
+                            <h3 data-i18n="admin.manageDepartments">Manage Departments</h3>
+                            <button class="btn btn-primary btn-sm" id="btn-add-department">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span data-i18n="common.add">Add</span>
+                            </button>
+                        </div>
+                        <table class="data-table" id="departments-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="admin.table.name">Name</th>
+                                    <th data-i18n="admin.table.code">Code</th>
+                                    <th data-i18n="admin.table.order">Order</th>
+                                    <th data-i18n="admin.table.active">Active</th>
+                                    <th data-i18n="admin.table.actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="departments-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Activities Tab -->
+                    <div class="admin-tab-content" id="tab-activities">
+                        <div class="admin-section-header">
+                            <h3 data-i18n="admin.manageActivities">Manage Activities</h3>
+                            <button class="btn btn-primary btn-sm" id="btn-add-activity">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span data-i18n="common.add">Add</span>
+                            </button>
+                        </div>
+                        <table class="data-table" id="activities-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="admin.table.name">Name</th>
+                                    <th data-i18n="admin.table.code">Code</th>
+                                    <th data-i18n="admin.table.order">Order</th>
+                                    <th data-i18n="admin.table.active">Active</th>
+                                    <th data-i18n="admin.table.actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activities-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Risk Ratings Tab -->
+                    <div class="admin-tab-content" id="tab-risk-ratings">
+                        <div class="admin-section-header">
+                            <h3 data-i18n="admin.manageRiskRatings">Manage Risk Ratings</h3>
+                            <button class="btn btn-primary btn-sm" id="btn-add-risk-rating">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span data-i18n="common.add">Add</span>
+                            </button>
+                        </div>
+                        <table class="data-table" id="risk-ratings-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="admin.table.name">Name</th>
+                                    <th data-i18n="admin.table.code">Code</th>
+                                    <th data-i18n="admin.table.level">Level</th>
+                                    <th data-i18n="admin.table.color">Color</th>
+                                    <th data-i18n="admin.table.order">Order</th>
+                                    <th data-i18n="admin.table.active">Active</th>
+                                    <th data-i18n="admin.table.actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="risk-ratings-tbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Audit Ratings Tab -->
+                    <div class="admin-tab-content" id="tab-audit-ratings">
+                        <div class="admin-section-header">
+                            <h3 data-i18n="admin.manageAuditRatings">Manage Audit Ratings</h3>
+                            <button class="btn btn-primary btn-sm" id="btn-add-audit-rating">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                <span data-i18n="common.add">Add</span>
+                            </button>
+                        </div>
+                        <table class="data-table" id="audit-ratings-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="admin.table.name">Name</th>
+                                    <th data-i18n="admin.table.code">Code</th>
+                                    <th data-i18n="admin.table.level">Level</th>
+                                    <th data-i18n="admin.table.color">Color</th>
+                                    <th data-i18n="admin.table.order">Order</th>
+                                    <th data-i18n="admin.table.active">Active</th>
+                                    <th data-i18n="admin.table.actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-ratings-tbody"></tbody>
+                        </table>
                     </div>
                 </div>
             </section>
@@ -310,8 +522,20 @@
                             </select>
                         </div>
                         <div class="setting-row">
+                            <label data-i18n="settings.theme">Theme</label>
+                            <select id="setting-theme" class="select-input">
+                                <option value="light" data-i18n="settings.themeLight">Light</option>
+                                <option value="dark" data-i18n="settings.themeDark">Dark</option>
+                                <option value="auto" data-i18n="settings.themeAuto">Auto</option>
+                            </select>
+                        </div>
+                        <div class="setting-row">
                             <label data-i18n="settings.alertDays">Upcoming Alert Threshold (days)</label>
                             <input type="number" id="setting-alert-days" class="text-input" value="14" min="1" max="90">
+                        </div>
+                        <div class="setting-row">
+                            <label data-i18n="settings.autoBackup">Auto-backup Reminder</label>
+                            <input type="checkbox" id="setting-auto-backup" checked>
                         </div>
                     </div>
                     <div class="settings-section">
@@ -350,9 +574,7 @@
                                 <label data-i18n="settings.exportAudit">Export Single Audit</label>
                                 <span class="setting-desc" data-i18n="settings.exportAuditDesc">Export specific audit with exceptions</span>
                             </div>
-                            <select id="export-audit-select" class="select-input">
-                                <!-- Populated by JS -->
-                            </select>
+                            <select id="export-audit-select" class="select-input"></select>
                             <button class="btn btn-secondary" id="btn-export-audit">
                                 <span data-i18n="settings.export">Export</span>
                             </button>
@@ -366,6 +588,22 @@
                                 <span data-i18n="settings.import">Import</span>
                             </button>
                             <input type="file" id="import-audit-input" accept=".json" style="display:none;">
+                        </div>
+                        <div class="setting-row">
+                            <div class="setting-info">
+                                <label data-i18n="settings.lastBackup">Last Backup</label>
+                                <span class="setting-desc" id="last-backup-date">Never</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <h3 data-i18n="settings.keyboardShortcuts">Keyboard Shortcuts</h3>
+                        <div class="shortcuts-list">
+                            <div class="shortcut-item"><kbd>Ctrl+K</kbd> <span data-i18n="shortcuts.search">Global Search</span></div>
+                            <div class="shortcut-item"><kbd>Ctrl+N</kbd> <span data-i18n="shortcuts.newAudit">New Audit</span></div>
+                            <div class="shortcut-item"><kbd>Ctrl+D</kbd> <span data-i18n="shortcuts.dashboard">Go to Dashboard</span></div>
+                            <div class="shortcut-item"><kbd>Ctrl+B</kbd> <span data-i18n="shortcuts.backup">Quick Backup</span></div>
+                            <div class="shortcut-item"><kbd>Escape</kbd> <span data-i18n="shortcuts.close">Close drawer/modal</span></div>
                         </div>
                     </div>
                     <div class="settings-section danger-zone">
@@ -388,22 +626,28 @@
         <aside class="drawer" id="audit-drawer">
             <div class="drawer-header">
                 <h2 id="audit-drawer-title" data-i18n="drawer.newAudit">New Audit</h2>
-                <button class="btn btn-ghost btn-close-drawer" id="close-audit-drawer">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
-                    </svg>
-                </button>
+                <div class="drawer-header-actions">
+                    <button class="btn btn-ghost btn-sm" id="btn-duplicate-audit" title="Duplicate Audit" style="display:none;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                    <button class="btn btn-ghost btn-close-drawer" id="close-audit-drawer">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
             <div class="drawer-content">
                 <form id="audit-form">
                     <input type="hidden" id="audit-id">
-
                     <div class="form-group">
                         <label for="audit-title" data-i18n="audit.title">Audit Title</label>
                         <input type="text" id="audit-title" class="text-input" required>
                     </div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label for="audit-type" data-i18n="audit.type">Type</label>
@@ -414,34 +658,13 @@
                         </div>
                         <div class="form-group">
                             <label for="audit-department" data-i18n="audit.department">Department/Activity</label>
-                            <select id="audit-department" class="select-input" required>
-                                <optgroup label="Departments" id="dept-options">
-                                    <option value="HR">HR</option>
-                                    <option value="Finance">Finance</option>
-                                    <option value="IT">IT</option>
-                                    <option value="Sales">Sales</option>
-                                    <option value="Treasury">Treasury</option>
-                                    <option value="Operations">Operations</option>
-                                    <option value="Legal">Legal</option>
-                                    <option value="Compliance">Compliance</option>
-                                </optgroup>
-                                <optgroup label="Activities" id="activity-options">
-                                    <option value="BCP">BCP</option>
-                                    <option value="AML/CFT">AML/CFT</option>
-                                    <option value="Regulatory Reporting">Regulatory Reporting</option>
-                                    <option value="Credit Admin">Credit Admin</option>
-                                    <option value="Risk Management">Risk Management</option>
-                                </optgroup>
-                            </select>
+                            <select id="audit-department" class="select-input" required></select>
                         </div>
                     </div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label for="audit-cycle-year" data-i18n="audit.cycleYear">Fiscal Year</label>
-                            <select id="audit-cycle-year" class="select-input" required>
-                                <!-- Populated by JS -->
-                            </select>
+                            <select id="audit-cycle-year" class="select-input" required></select>
                         </div>
                         <div class="form-group">
                             <label for="audit-planned-quarter" data-i18n="audit.plannedQuarter">Planned Quarter</label>
@@ -453,7 +676,6 @@
                             </select>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label data-i18n="audit.scopePeriod">Audit Scope Period</label>
                         <div class="form-row">
@@ -467,13 +689,10 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label for="audit-focal-points" data-i18n="audit.focalPoints">Focal Points (comma separated)</label>
                         <input type="text" id="audit-focal-points" class="text-input" placeholder="e.g., John Doe, Jane Smith">
                     </div>
-
-                    <!-- Fields shown when audit is in progress or completed -->
                     <div class="form-section" id="audit-progress-section" style="display:none;">
                         <h4 data-i18n="audit.progressSection">Execution Details</h4>
                         <div class="form-group">
@@ -491,22 +710,15 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- Fields shown when completing audit -->
                     <div class="form-section" id="audit-completion-section" style="display:none;">
                         <h4 data-i18n="audit.completionSection">Completion</h4>
                         <div class="form-group">
                             <label for="audit-rating" data-i18n="audit.rating">Final Rating</label>
                             <select id="audit-rating" class="select-input">
                                 <option value="">-- Select Rating --</option>
-                                <option value="Satisfactory">Satisfactory</option>
-                                <option value="Acceptable">Acceptable</option>
-                                <option value="Needs Improvement">Needs Improvement</option>
-                                <option value="Unsatisfactory">Unsatisfactory</option>
                             </select>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label data-i18n="audit.status">Status</label>
                         <div class="status-display">
@@ -514,8 +726,12 @@
                         </div>
                     </div>
                 </form>
-
-                <!-- Exceptions section for existing audits -->
+                <div class="drawer-section" id="audit-history-section" style="display:none;">
+                    <div class="section-header">
+                        <h4 data-i18n="audit.history">History</h4>
+                    </div>
+                    <div class="history-list" id="audit-history-list"></div>
+                </div>
                 <div class="drawer-section" id="audit-exceptions-section" style="display:none;">
                     <div class="section-header">
                         <h4 data-i18n="audit.exceptions">Exceptions</h4>
@@ -527,9 +743,7 @@
                             <span data-i18n="audit.addException">Add</span>
                         </button>
                     </div>
-                    <div class="exceptions-list" id="audit-exceptions-list">
-                        <!-- Populated by JS -->
-                    </div>
+                    <div class="exceptions-list" id="audit-exceptions-list"></div>
                 </div>
             </div>
             <div class="drawer-footer">
@@ -556,6 +770,9 @@
                     </button>
                 </div>
                 <div class="drawer-actions" id="audit-completed-actions" style="display:none;">
+                    <button type="button" class="btn btn-warning" id="btn-reopen-audit">
+                        <span data-i18n="audit.reopenAudit">Reopen</span>
+                    </button>
                     <button type="submit" form="audit-form" class="btn btn-primary" id="btn-save-audit-completed">
                         <span data-i18n="common.save">Save</span>
                     </button>
@@ -578,7 +795,6 @@
                 <form id="exception-form">
                     <input type="hidden" id="exception-id">
                     <input type="hidden" id="exception-audit-id">
-
                     <div class="form-row">
                         <div class="form-group">
                             <label for="exception-ref-id" data-i18n="exception.refId">Reference ID</label>
@@ -586,50 +802,37 @@
                         </div>
                         <div class="form-group">
                             <label for="exception-risk-rating" data-i18n="exception.riskRating">Risk Rating</label>
-                            <select id="exception-risk-rating" class="select-input" required>
-                                <option value="Observation">Observation</option>
-                                <option value="Housekeeping">Housekeeping</option>
-                                <option value="Concern">Concern</option>
-                                <option value="Exposure">Exposure</option>
-                            </select>
+                            <select id="exception-risk-rating" class="select-input" required></select>
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label for="exception-title" data-i18n="exception.title">Title</label>
                         <input type="text" id="exception-title" class="text-input" required>
                     </div>
-
                     <div class="form-group">
                         <label for="exception-description" data-i18n="exception.description">Description</label>
                         <textarea id="exception-description" class="text-input textarea" rows="3" required></textarea>
                     </div>
-
                     <div class="form-group">
                         <label for="exception-implication" data-i18n="exception.implication">Implication</label>
                         <textarea id="exception-implication" class="text-input textarea" rows="2"></textarea>
                     </div>
-
                     <div class="form-group">
                         <label for="exception-recommendation" data-i18n="exception.recommendation">Recommendation</label>
                         <textarea id="exception-recommendation" class="text-input textarea" rows="2"></textarea>
                     </div>
-
                     <div class="form-group">
                         <label for="exception-mgmt-response" data-i18n="exception.mgmtResponse">Management Response</label>
                         <textarea id="exception-mgmt-response" class="text-input textarea" rows="2"></textarea>
                     </div>
-
                     <div class="form-group">
                         <label for="exception-root-cause" data-i18n="exception.rootCause">Root Cause</label>
                         <textarea id="exception-root-cause" class="text-input textarea" rows="2"></textarea>
                     </div>
-
                     <div class="form-group">
                         <label for="exception-action-plan" data-i18n="exception.actionPlan">Action Plan</label>
                         <textarea id="exception-action-plan" class="text-input textarea" rows="2"></textarea>
                     </div>
-
                     <div class="form-row">
                         <div class="form-group">
                             <label for="exception-target-date" data-i18n="exception.targetDate">Target Date</label>
@@ -640,15 +843,12 @@
                             <input type="text" id="exception-responsible" class="text-input" placeholder="Name or email">
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label data-i18n="exception.status">Status</label>
                         <div class="status-display">
                             <span class="pill pill-open" id="exception-status-pill">Open</span>
                         </div>
                     </div>
-
-                    <!-- Closure section (shown for closed exceptions) -->
                     <div class="form-section" id="exception-closure-section" style="display:none;">
                         <h4 data-i18n="exception.closureSection">Closure Details</h4>
                         <div class="form-group">
@@ -661,15 +861,32 @@
                         </div>
                     </div>
                 </form>
-
-                <!-- Comments section -->
+                <div class="drawer-section" id="exception-attachments-section">
+                    <div class="section-header">
+                        <h4 data-i18n="exception.attachments">Attachments</h4>
+                        <button class="btn btn-sm btn-secondary" id="btn-add-attachment">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                            </svg>
+                            <span data-i18n="common.attach">Attach</span>
+                        </button>
+                        <input type="file" id="attachment-input" style="display:none;" multiple>
+                    </div>
+                    <div class="attachments-list" id="exception-attachments-list">
+                        <p class="empty-state" data-i18n="common.noAttachments">No attachments</p>
+                    </div>
+                </div>
+                <div class="drawer-section" id="exception-history-section">
+                    <div class="section-header">
+                        <h4 data-i18n="exception.history">History</h4>
+                    </div>
+                    <div class="history-list" id="exception-history-list"></div>
+                </div>
                 <div class="drawer-section" id="exception-comments-section">
                     <div class="section-header">
                         <h4 data-i18n="exception.comments">Comments</h4>
                     </div>
-                    <div class="comments-list" id="exception-comments-list">
-                        <!-- Populated by JS -->
-                    </div>
+                    <div class="comments-list" id="exception-comments-list"></div>
                     <div class="add-comment">
                         <textarea id="new-comment" class="text-input textarea" rows="2" placeholder="Add a comment..."></textarea>
                         <button class="btn btn-sm btn-secondary" id="btn-add-comment">
@@ -729,6 +946,103 @@
                 <div class="modal-footer">
                     <button class="btn btn-ghost btn-cancel-modal" data-i18n="common.cancel">Cancel</button>
                     <button class="btn btn-success" id="btn-confirm-close-exception" data-i18n="exception.closeException">Close Exception</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for entity editing -->
+        <div class="modal-overlay" id="entity-modal" style="display:none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="entity-modal-title">Edit</h3>
+                    <button class="btn btn-ghost btn-close-modal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <form id="entity-form">
+                        <input type="hidden" id="entity-id">
+                        <input type="hidden" id="entity-type">
+                        <div class="form-group">
+                            <label for="entity-name" data-i18n="admin.table.name">Name</label>
+                            <input type="text" id="entity-name" class="text-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="entity-code" data-i18n="admin.table.code">Code</label>
+                            <input type="text" id="entity-code" class="text-input" required maxlength="10">
+                        </div>
+                        <div class="form-group" id="entity-level-group" style="display:none;">
+                            <label for="entity-level" data-i18n="admin.table.level">Level</label>
+                            <input type="number" id="entity-level" class="text-input" min="1" max="10">
+                        </div>
+                        <div class="form-group" id="entity-color-group" style="display:none;">
+                            <label for="entity-color" data-i18n="admin.table.color">Color</label>
+                            <input type="color" id="entity-color" class="color-input" value="#6366f1">
+                        </div>
+                        <div class="form-group">
+                            <label for="entity-order" data-i18n="admin.table.order">Order</label>
+                            <input type="number" id="entity-order" class="text-input" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="entity-active" checked>
+                                <span data-i18n="admin.table.active">Active</span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost btn-cancel-modal" data-i18n="common.cancel">Cancel</button>
+                    <button class="btn btn-primary" id="btn-save-entity" data-i18n="common.save">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for duplicate audit -->
+        <div class="modal-overlay" id="duplicate-modal" style="display:none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 data-i18n="modal.duplicateAudit">Duplicate Audit</h3>
+                    <button class="btn btn-ghost btn-close-modal">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-content">
+                    <div class="form-group">
+                        <label for="duplicate-title" data-i18n="audit.title">New Audit Title</label>
+                        <input type="text" id="duplicate-title" class="text-input" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duplicate-year" data-i18n="audit.cycleYear">Fiscal Year</label>
+                            <select id="duplicate-year" class="select-input"></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="duplicate-quarter" data-i18n="audit.plannedQuarter">Planned Quarter</label>
+                            <select id="duplicate-quarter" class="select-input">
+                                <option value="Q1">Q1</option>
+                                <option value="Q2">Q2</option>
+                                <option value="Q3">Q3</option>
+                                <option value="Q4">Q4</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="duplicate-include-exceptions">
+                            <span data-i18n="modal.includeExceptions">Include exceptions (as open)</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-ghost btn-cancel-modal" data-i18n="common.cancel">Cancel</button>
+                    <button class="btn btn-primary" id="btn-confirm-duplicate" data-i18n="modal.duplicate">Duplicate</button>
                 </div>
             </div>
         </div>
